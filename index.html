@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Biashara Finder | Find Local Businesses in Kenya</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="vendor/MarkerCluster.css" />
+  <link rel="stylesheet" href="vendor/MarkerCluster.Default.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  <body>
+    <header class="topbar">
+      <div class="header-content">
+        <h1 class="title">Biashara Finder</h1>
+        <p class="subtitle">Discover local businesses across Kenya</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="controls">
+  <div class="search-card">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18">
+                <path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 0 0 1.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 0 0-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 0 0 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+              </svg>
+              <input id="searchInput" type="search" placeholder="Search business" aria-label="Search businesses" />
+            </div>
+            <select id="categorySelect" aria-label="Filter by category">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <div class="filter-tags" id="filterTags"></div>
+        </div>
+        <div id="counts" class="counts"></div>
+        <div class="controls-row">
+          <div class="near-row">
+            <button id="nearBtn" class="near-btn" type="button" title="Sort results by distance from you">Near me ▾</button>
+          </div>
+          <div class="radius-row">
+            <label for="radiusSelect" class="sr-only">Radius</label>
+            <select id="radiusSelect" class="radius-select" aria-label="Filter by radius">
+              <option value="all">All distances</option>
+              <option value="5">Within 5 km</option>
+              <option value="10">Within 10 km</option>
+              <option value="25">Within 25 km</option>
+              <option value="50">Within 50 km</option>
+            </select>
+          </div>
+        </div>
+        <div class="loading-indicator" id="loadingIndicator">
+          <div class="spinner"></div>
+          <span>Loading businesses...</span>
+        </div>
+        <ul id="results" class="results" aria-live="polite"></ul>
+      </section>
+
+      <section class="map-wrap">
+        <div id="map" class="map" role="application" aria-label="Map showing business locations"></div>
+        <button id="locateBtn" class="locate-btn" aria-label="Center map on my location" title="Locate me">📍 Locate me</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="about-footer">
+        <h3>About</h3>
+        <p>Biashara Finder was built to help Kenyans quickly discover nearby open businesses — salons, cafés, markets and essential services.</p>
+      </div>
+      <p class="copyright">© 2025 Biashara Finder | Discover Local Businesses Across Kenya</p>
+    </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="vendor/leaflet.markercluster.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
